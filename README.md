@@ -77,6 +77,7 @@ Released under the MIT license です。
 <h4><<アップデート>></h4>
 回路の見直しにより、POW_off_SWをソフトプルアップとした。<br>
 2025/01/03  gpiozero使用のプログラムに変更
+2026/11/27  cronでパスワードを要求されることになったので、その対応
 
 <h4><<サポート窓口>></h4>
   メールアドレスが　tkj-works@mbr.nifty.com に変更になっています。<br>
