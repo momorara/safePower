@@ -7,5 +7,21 @@ crontab -e にてcrontab.txtの内容をセットしてください。
 設定プラグを変更する場合は、
 config.iniを変更してください。
 
+Trixie 13.8 から sudo権限が厳格化されたようで、上記だけでは動作しません。
+(Cronからsudoを使うとパスワードを要求されるため)
+
+次のコマンドでsystemctlの場所を確認します。
+which systemctl
+通常は次の結果になります。
+/usr/bin/systemctl
+次に、sudoers設定ファイルを作成します。
+sudo visudo -f /etc/sudoers.d/90-pi-shutdown
+以下の1行を追加します。
+pi ALL=(root) NOPASSWD: /usr/bin/systemctl poweroff
+保存して終了します。
+
+これでユーザー pi は、パスワードなしでシャットダウンだけを実行できるようになります。
+他のsudo権限を追加する設定ではありません。
+
 
  
