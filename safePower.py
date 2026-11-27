@@ -13,6 +13,7 @@
             1→0を検知して動作するようにする。
 2023/10/07  POW_off_SWをソフトプルアップとした
 2025/01/03  gpiozero使用に改造
+2026/11/27  Trixi13.8からcronでパスワードを要求されるのに対応
 ############################################################################
 """
 from gpiozero import Button, LED
@@ -51,7 +52,13 @@ def power_off():
     relay.on()  # リレーをONにする
 
     print('シャットダウンします。')
-    subprocess.run('sudo shutdown now', shell=True)
+    # subprocess.run('sudo shutdown now', shell=True)
+    subprocess.run(
+        ["/usr/bin/sudo", "-n",
+         "/usr/bin/systemctl", "poweroff"],
+        check=True,
+        timeout=10
+    )
 
     time.sleep(30)  # 30秒待機  これは無くても既にシャットダウンシーケンス実行中
 
