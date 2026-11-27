@@ -66,6 +66,7 @@ git clone https://github.com/momorara/safePower<br>
 2025/10/05 Bookworm版12.12,Trixie版13.1にて動作確認<br>
 2026/02/18 Trixie版13.3にて動作確認<br>
 2026/03/17 Trixie版13.4にて動作確認<br>
+2026/11/27 Trixie版13.8にて動作確認<br>
 
 <h4><<ライセンス>></h4>
 使用しているライブラリについては、ライブラリ制作者のライセンス規定を参照ください。
